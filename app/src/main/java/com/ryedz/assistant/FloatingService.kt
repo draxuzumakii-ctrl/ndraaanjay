@@ -109,7 +109,8 @@ class FloatingService : Service() {
 
         v.findViewById<View>(R.id.panelClose)?.setOnClickListener { hidePanel() }
         v.findViewById<View>(R.id.panelCrop)?.setOnClickListener {
-            hidePanel()
+            hidePanel() 
+            // Panggil Activity untuk minta izin MediaProjection
             startActivity(Intent(this, CropOverlayActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }
@@ -140,13 +141,9 @@ class FloatingService : Service() {
         val ch = "floating_ch"
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             (getSystemService(NOTIFICATION_SERVICE) as NotificationManager)
-                .createNotificationChannel(NotificationChannel(ch, "Floating",
-                    NotificationManager.IMPORTANCE_LOW))
+                .createNotificationChannel(NotificationChannel(ch, "Floating", NotificationManager.IMPORTANCE_LOW))
         }
-        return NotificationCompat.Builder(this, ch)
-            .setContentTitle("Assistant aktif")
-            .setSmallIcon(android.R.drawable.ic_menu_view)
-            .build()
+        return NotificationCompat.Builder(this, ch).setContentTitle("Assistant aktif").setSmallIcon(android.R.drawable.ic_menu_view).build()
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
