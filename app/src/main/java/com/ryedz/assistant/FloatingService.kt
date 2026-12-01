@@ -19,11 +19,9 @@ import androidx.core.app.NotificationCompat
 import kotlin.math.abs
 
 class FloatingService : Service() {
-
     companion object {
         const val ACTION_SET_ANSWER = "set_answer"
         const val EXTRA_TEXT = "text"
-        var instance: FloatingService? = null
     }
 
     private lateinit var wm: WindowManager
@@ -33,7 +31,6 @@ class FloatingService : Service() {
 
     override fun onCreate() {
         super.onCreate()
-        instance = this
         wm = getSystemService(WINDOW_SERVICE) as WindowManager
         startForeground(1, buildNotif())
         showButton()
@@ -52,8 +49,7 @@ class FloatingService : Service() {
         WindowManager.LayoutParams.WRAP_CONTENT,
         WindowManager.LayoutParams.WRAP_CONTENT,
         WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-        WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
-                or WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
+        WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
         PixelFormat.TRANSLUCENT
     ).apply {
         gravity = Gravity.TOP or Gravity.START
@@ -73,8 +69,7 @@ class FloatingService : Service() {
                         ix = p.x; iy = p.y; moved = false; return true
                     }
                     MotionEvent.ACTION_MOVE -> {
-                        val dx = e.rawX.toInt() - sx
-                        val dy = e.rawY.toInt() - sy
+                        val dx = e.rawX.toInt() - sx; val dy = e.rawY.toInt() - sy
                         if (abs(dx) > 8 || abs(dy) > 8) moved = true
                         p.x = ix + dx; p.y = iy + dy
                         wm.updateViewLayout(view, p); return true
@@ -109,10 +104,8 @@ class FloatingService : Service() {
 
         v.findViewById<View>(R.id.panelClose)?.setOnClickListener { hidePanel() }
         v.findViewById<View>(R.id.panelCrop)?.setOnClickListener {
-            hidePanel() 
-            // Panggil Activity untuk minta izin MediaProjection
-            startActivity(Intent(this, CropOverlayActivity::class.java)
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            hidePanel()
+            startActivity(Intent(this, CropOverlayActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }
         v.findViewById<View>(R.id.panelSend)?.setOnClickListener {
             val q = input.text.toString().trim()
@@ -124,34 +117,23 @@ class FloatingService : Service() {
                 }
             }
         }
-
-        wm.addView(v, p)
-        panelView = v
+        wm.addView(v, p); panelView = v
     }
 
     private fun hidePanel() {
         panelView?.let { wm.removeView(it) }
-        panelView = null
-        answerTv = null
+        panelView = null; answerTv = null
     }
-
-    fun setAnswer(t: String) { answerTv?.post { answerTv?.text = t } }
 
     private fun buildNotif(): Notification {
         val ch = "floating_ch"
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            (getSystemService(NOTIFICATION_SERVICE) as NotificationManager)
-                .createNotificationChannel(NotificationChannel(ch, "Floating", NotificationManager.IMPORTANCE_LOW))
+            (getSystemService(NOTIFICATION_SERVICE) as NotificationManager).createNotificationChannel(NotificationChannel(ch, "Floating", NotificationManager.IMPORTANCE_LOW))
         }
         return NotificationCompat.Builder(this, ch).setContentTitle("Assistant aktif").setSmallIcon(android.R.drawable.ic_menu_view).build()
     }
-
     override fun onBind(intent: Intent?): IBinder? = null
-
     override fun onDestroy() {
-        super.onDestroy()
-        btnView?.let { wm.removeView(it) }
-        hidePanel()
-        instance = null
+        super.onDestroy(); btnView?.let { wm.removeView(it) }; hidePanel()
     }
 }

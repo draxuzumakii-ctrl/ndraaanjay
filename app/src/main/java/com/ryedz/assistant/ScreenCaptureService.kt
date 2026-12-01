@@ -36,63 +36,42 @@ class ScreenCaptureService : Service() {
 
     private fun startCapture() {
         val dm = resources.displayMetrics
-        // Skala turun 50% agar tidak OOM dan respons AI lebih cepat
         val width = dm.widthPixels / 2
         val height = dm.heightPixels / 2
-
         imageReader = ImageReader.newInstance(width, height, PixelFormat.RGBA_8888, 2)
-        virtualDisplay = mediaProjection?.createVirtualDisplay(
-            "Capture", width, height, dm.densityDpi,
-            DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
-            imageReader?.surface, null, null
-        )
+        virtualDisplay = mediaProjection?.createVirtualDisplay("Capture", width, height, dm.densityDpi, DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, imageReader?.surface, null, null)
         
         imageReader?.setOnImageAvailableListener({ reader ->
             val image = reader.acquireLatestImage() ?: return@setOnImageAvailableListener
             val bmp = imageToBitmap(image)
             image.close()
-
             val baos = ByteArrayOutputStream()
             bmp.compress(Bitmap.CompressFormat.JPEG, 70, baos)
             val base64 = Base64.encodeToString(baos.toByteArray(), Base64.NO_WRAP)
 
-            // Kirim ke AI
             GeminiHelper.askImage(this, base64) { ans ->
-                val i = Intent(this, FloatingService::class.java)
-                    .setAction(FloatingService.ACTION_SET_ANSWER)
-                    .putExtra(FloatingService.EXTRA_TEXT, ans)
+                val i = Intent(this, FloatingService::class.java).setAction(FloatingService.ACTION_SET_ANSWER).putExtra(FloatingService.EXTRA_TEXT, ans)
                 startService(i)
                 FirebaseHelper.saveHistory("[Full Screen]", ans)
             }
-            stopSelf() // Stop setelah 1x capture
+            stopSelf()
         }, null)
     }
 
     private fun imageToBitmap(image: Image): Bitmap {
-        val plane = image.planes[0]
-        val buffer = plane.buffer
-        val pixelStride = plane.pixelStride
-        val rowStride = plane.rowStride
+        val plane = image.planes[0]; val buffer = plane.buffer
+        val pixelStride = plane.pixelStride; val rowStride = plane.rowStride
         val rowPadding = rowStride - pixelStride * image.width
-        val bmp = Bitmap.createBitmap(
-            image.width + rowPadding / pixelStride, image.height, Bitmap.Config.ARGB_8888
-        )
+        val bmp = Bitmap.createBitmap(image.width + rowPadding / pixelStride, image.height, Bitmap.Config.ARGB_8888)
         bmp.copyPixelsFromBuffer(buffer)
         return Bitmap.createBitmap(bmp, 0, 0, image.width, image.height)
     }
 
     private fun buildNotif(): Notification {
         val ch = "capture_ch"
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            (getSystemService(NOTIFICATION_SERVICE) as NotificationManager)
-                .createNotificationChannel(NotificationChannel(ch, "Capture", NotificationManager.IMPORTANCE_LOW))
-        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) (getSystemService(NOTIFICATION_SERVICE) as NotificationManager).createNotificationChannel(NotificationChannel(ch, "Capture", NotificationManager.IMPORTANCE_LOW))
         return NotificationCompat.Builder(this, ch).setContentTitle("Memproses Layar...").setSmallIcon(android.R.drawable.ic_menu_camera).build()
     }
-
     override fun onBind(intent: Intent?): IBinder? = null
-    override fun onDestroy() {
-        virtualDisplay?.release(); imageReader?.close(); mediaProjection?.stop()
-        super.onDestroy()
-    }
+    override fun onDestroy() { virtualDisplay?.release(); imageReader?.close(); mediaProjection?.stop(); super.onDestroy() }
 }

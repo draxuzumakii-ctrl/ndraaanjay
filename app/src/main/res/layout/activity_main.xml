@@ -1,98 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="#09090b">
-
-    <LinearLayout
-        android:orientation="vertical"
-        android:padding="20dp"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-        <TextView
-            android:text="Assistant"
-            android:textColor="#f4f4f5"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="16dp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
-
-        <TextView android:text="Gemini API Key"
-            android:textColor="#a1a1aa" android:textSize="12sp"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-        <EditText
-            android:id="@+id/etApiKey"
-            android:hint="AIza..."
-            android:textColorHint="#52525b"
-            android:textColor="#fff"
-            android:inputType="textPassword"
-            android:background="#18181b"
-            android:padding="12dp"
-            android:layout_marginBottom="12dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
-
-        <TextView android:text="Model"
-            android:textColor="#a1a1aa" android:textSize="12sp"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-        <EditText
-            android:id="@+id/etModel"
-            android:hint="gemini-1.5-flash"
-            android:textColorHint="#52525b"
-            android:textColor="#fff"
-            android:background="#18181b"
-            android:padding="12dp"
-            android:layout_marginBottom="12dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
-
-        <TextView android:text="Backend URL (opsional, kalau pakai proxy)"
-            android:textColor="#a1a1aa" android:textSize="12sp"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-        <EditText
-            android:id="@+id/etBackendUrl"
-            android:hint="https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent"
-            android:textColorHint="#52525b"
-            android:textColor="#fff"
-            android:background="#18181b"
-            android:padding="12dp"
-            android:layout_marginBottom="16dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
-
-        <Button android:id="@+id/btnSaveCfg"
-            android:text="Simpan Konfigurasi"
-            android:backgroundTint="#2563eb"
-            android:textColor="#fff"
-            android:layout_marginBottom="8dp"
-            android:layout_width="match_parent" android:layout_height="wrap_content"/>
-
-        <Button android:id="@+id/btnStartOverlay"
-            android:text="Start Floating Overlay"
-            android:backgroundTint="#16a34a"
-            android:textColor="#fff"
-            android:layout_marginBottom="8dp"
-            android:layout_width="match_parent" android:layout_height="wrap_content"/>
-
-        <Button android:id="@+id/btnStopOverlay"
-            android:text="Stop Overlay"
-            android:backgroundTint="#dc2626"
-            android:textColor="#fff"
-            android:layout_marginBottom="8dp"
-            android:layout_width="match_parent" android:layout_height="wrap_content"/>
-
-        <Button android:id="@+id/btnStartCrop"
-            android:text="Start Screen Capture"
-            android:backgroundTint="#7c3aed"
-            android:textColor="#fff"
-            android:layout_width="match_parent" android:layout_height="wrap_content"/>
-
-        <TextView android:id="@+id/tvStatus"
-            android:text="Status: siap"
-            android:textColor="#71717a" android:textSize="12sp"
-            android:layout_marginTop="12dp"
-            android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#09090b">
+    <LinearLayout android:orientation="vertical" android:padding="20dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <TextView android:text="Assistant" android:textColor="#f4f4f5" android:textSize="22sp" android:textStyle="bold" android:layout_marginBottom="16dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <TextView android:text="Gemini API Key" android:textColor="#a1a1aa" android:textSize="12sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/etApiKey" android:hint="AIza..." android:textColorHint="#52525b" android:textColor="#fff" android:inputType="textPassword" android:background="#18181b" android:padding="12dp" android:layout_marginBottom="12dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <TextView android:text="Model" android:textColor="#a1a1aa" android:textSize="12sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/etModel" android:hint="gemini-1.5-flash" android:textColorHint="#52525b" android:textColor="#fff" android:background="#18181b" android:padding="12dp" android:layout_marginBottom="12dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <TextView android:text="Backend URL (opsional)" android:textColor="#a1a1aa" android:textSize="12sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+        <EditText android:id="@+id/etBackendUrl" android:hint="https://..." android:textColorHint="#52525b" android:textColor="#fff" android:background="#18181b" android:padding="12dp" android:layout_marginBottom="16dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <Button android:id="@+id/btnSaveCfg" android:text="Simpan Konfigurasi" android:backgroundTint="#2563eb" android:textColor="#fff" android:layout_marginBottom="8dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <Button android:id="@+id/btnStartOverlay" android:text="Start Floating Overlay" android:backgroundTint="#16a34a" android:textColor="#fff" android:layout_marginBottom="8dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <Button android:id="@+id/btnStopOverlay" android:text="Stop Overlay" android:backgroundTint="#dc2626" android:textColor="#fff" android:layout_marginBottom="8dp" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <Button android:id="@+id/btnStartCrop" android:text="Mulai Capture Layar" android:backgroundTint="#7c3aed" android:textColor="#fff" android:layout_width="match_parent" android:layout_height="wrap_content"/>
+        <TextView android:id="@+id/tvStatus" android:text="Status: siap" android:textColor="#71717a" android:textSize="12sp" android:layout_marginTop="12dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
     </LinearLayout>
 </ScrollView>
