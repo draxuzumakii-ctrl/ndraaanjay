@@ -1,13 +1,13 @@
 package com.ryedz.assistant
 
-import android.app.Activity
 import android.content.Intent
 import android.media.projection.MediaProjectionManager
 import android.os.Bundle
 import android.widget.Button
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
 
-class CropOverlayActivity : Activity() {
+class CropOverlayActivity : AppCompatActivity() {
 
     private val captureLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
